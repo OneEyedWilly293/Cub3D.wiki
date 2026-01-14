@@ -1,4 +1,4 @@
-PARSING FLOW (cub3d)
+# PARSING FLOW (cub3d)
 
 ```
 Legend:
@@ -46,7 +46,7 @@ Legend:
                 !! return error to parse_scene()
                 !! parse_scene(): close(fd) + free_parser_game(game)
 
-------------------- If NOT a map line ------------------------
+## ------------------- If NOT a map line ------------------------
 
 trim = skip_spaces(line)
 
@@ -79,9 +79,9 @@ Extra "better error" rule:
 If EOF before any map line:
   !! EMPTY_MSG
 
-=============================================================
-MAP READ + PADDING PHASE: read_map(fd, game, first_line)
-=============================================================
+## =============================================================
+## MAP READ + PADDING PHASE: read_map(fd, game, first_line)
+## =============================================================
 
 ┌───────────────────────────────────────────────────────────┐
 │ read_map(fd, game, first_line)                            │
