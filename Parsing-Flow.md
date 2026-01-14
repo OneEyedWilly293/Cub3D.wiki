@@ -7,44 +7,44 @@ Legend:
   !!    = error path (prints ft_error + cleanup)
 ```
 
-`┌───────────────────────────────────────────────────────────┐`
-`│ parse_scene(path, game)                                   │`
-`│  - init_parser_game(game)                                 │`
-`│  - get_line_reset()                                       │`
-`│  - fd = open(path)                                        │`
-`└───────────────┬───────────────────────────────────────────┘`
-                `│`
-                `├── fd < 0  !! CANT_OPEN_MAP`
-                `│`
-                `v`
-`┌────────────────────────────────────────────────────────────┐`
-`│ METADATA PHASE: parse_identifiers_until_map(fd, game, &fl) │`
-`│ Goal: read lines until FIRST map line is found.            │`
-`└───────────────┬────────────────────────────────────────────┘`
-                `│`
-                `│ Loop: line = get_line(fd)`
-                `│`
-                `v`
-        `┌───────────────────────────────┐`
-        `│ is_map_line(line) ?           │`
-        `└───────────────┬───────────────┘`
-                        `│YES`
-                        `v`
-        `┌───────────────────────────────┐`
-        `│ check_meta_complete(game)     │`
-        `│  - NO/SO/WE/EA exist          │`
-        `│  - Floor + Ceiling exist      │`
-        `└───────────────┬───────────────┘`
-                        `│OK`
-                        `v`
-                `fl = line (FIRST MAP LINE)`
-                `return SUCCESS (fd is now positioned AFTER that line)`
-
-                        `│ERR`
-                        `v`
-                `!! free(line)`
-                `!! return error to parse_scene()`
-                `!! parse_scene(): close(fd) + free_parser_game(game)`
+┌───────────────────────────────────────────────────────────┐
+│ parse_scene(path, game)                                   │
+│  - init_parser_game(game)                                 │
+│  - get_line_reset()                                       │
+│  - fd = open(path)                                        │
+└───────────────┬───────────────────────────────────────────┘
+                │
+                ├── fd < 0  !! CANT_OPEN_MAP
+                │
+                v
+┌────────────────────────────────────────────────────────────┐
+│ METADATA PHASE: parse_identifiers_until_map(fd, game, &fl) │
+│ Goal: read lines until FIRST map line is found.            │
+└───────────────┬────────────────────────────────────────────┘
+                │
+                │ Loop: line = get_line(fd)
+                │
+                v
+        ┌───────────────────────────────┐
+        │ is_map_line(line) ?           │
+        └───────────────┬───────────────┘
+                        │YES
+                        v
+        ┌───────────────────────────────┐
+        │ check_meta_complete(game)     │
+        │  - NO/SO/WE/EA exist          │
+        │  - Floor + Ceiling exist      │
+        └───────────────┬───────────────┘
+                        │OK
+                        v
+                fl = line (FIRST MAP LINE)
+                return SUCCESS (fd is now positioned AFTER that line)
+                        │
+                        │ERR
+                        v
+                !! free(line)
+                !! return error to parse_scene()
+                !! parse_scene(): close(fd) + free_parser_game(game)
 
 ## ------------------- If NOT a map line ------------------------
 
