@@ -1,9 +1,11 @@
 PARSING FLOW (cub3d)
 
+```
 Legend:
   [BOX] = function/phase
   -->   = next step (success path)
   !!    = error path (prints ft_error + cleanup)
+```
 
 ┌───────────────────────────────────────────────────────────┐
 │ parse_scene(path, game)                                   │
